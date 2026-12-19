@@ -176,7 +176,7 @@ void update_apple(){
   ds.setPoint(ap.y, ap.x, ap.showing);
 }
 
-void reset_game(){
+void reset_snake(){
   //create snake
   for (int i = 0; i <= START_LENGTH; i++){
     sn[i].x = START_LENGTH-i;
@@ -193,7 +193,6 @@ void reset_game(){
   ap.showing = true;
 
   //show the title animation util the joystick is pressed
-  text_ds.setIntensity(2);
   text_ds.setInvert(true);
 
   while (true){
@@ -230,12 +229,11 @@ void lose(){
     }
     delay(1);
   }
-  reset_game();
+  reset_snake();
 }
 
 void win(){
   //show the win animation
-  text_ds.setIntensity(2);
   text_ds.displayClear();
   text_ds.setInvert(false);
 
@@ -245,7 +243,7 @@ void win(){
     }
     delay(1);
   }
-  reset_game();
+  reset_snake();
 }
 
 void snake_loop() {
