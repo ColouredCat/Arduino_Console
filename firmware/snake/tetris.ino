@@ -3,55 +3,52 @@
 
 #define BLOCK_SIZE 4
 #define BLOCK_NUM 7
-#define SPEED 500
+#define DELAY 500
+#define DELAY_DECREASE 0.5f
+#define MIN_DELAY 250
 
 struct tile{
   unsigned char x, y;
 };
 
-struct joystick_state{
-  short int dir; 
-  bool down; 
-  bool button;
-};
-
+// define tetrominos. the first tile is the centre of rotation
 const struct tile blocks[BLOCK_NUM][BLOCK_SIZE] = {
-{(tile){3, 0}, (tile){3, 1}, (tile){4, 0}, (tile){4, 1}},
-{(tile){2, 0}, (tile){3, 0}, (tile){4, 0}, (tile){5, 0}},
-{(tile){3, 0}, (tile){3, 1}, (tile){4, 1}, (tile){5, 1}},
-{(tile){5, 0}, (tile){3, 1}, (tile){4, 1}, (tile){5, 1}},
-{(tile){3, 1}, (tile){4, 1}, (tile){4, 0}, (tile){5, 0}},
-{(tile){3, 0}, (tile){4, 0}, (tile){4, 1}, (tile){5, 1}},
-{(tile){3, 1}, (tile){4, 1}, (tile){5, 1}, (tile){4, 0}}};
+{(tile){3, 0}, (tile){3, 1}, (tile){4, 0}, (tile){4, 1}}, // square
+{(tile){2, 0}, (tile){3, 0}, (tile){4, 0}, (tile){5, 0}}, // line
+{(tile){3, 1}, (tile){3, 0}, (tile){4, 1}, (tile){5, 1}}, // L left
+{(tile){5, 1}, (tile){3, 1}, (tile){4, 1}, (tile){5, 0}}, // L right
+{(tile){4, 1}, (tile){3, 1}, (tile){4, 0}, (tile){5, 0}}, // zigzag left
+{(tile){4, 0}, (tile){3, 0}, (tile){4, 1}, (tile){5, 1}}, // zigzag right
+{(tile){4, 1}, (tile){3, 1}, (tile){5, 1}, (tile){4, 0}}}; // T
 
 struct tile current_block[BLOCK_SIZE];
-short unsigned int speed = SPEED;
+struct tile new_block[BLOCK_SIZE];
+
+float pause = DELAY;
+bool can_move_left = true;
+bool can_move_right = true;
 
 bool grid[SCREEN_HEIGHT][SCREEN_WIDTH];
+short int tick;
+short unsigned int score = 0;
 
-struct joystick_state check_state(){
-  struct joystick_state state;
-  //read analouge volatage from joystick
-  int xv = analogRead(VRX_PIN);
+short int check_state(){
+  // get the current horizontal joystick position
+  short int dir;
   int yv = analogRead(VRY_PIN);
 
-  if (yv > HIGH_THRESHOLD){
-    //left
-    state.dir = -1;
-  } else if (yv < LOW_THRESHOLD){
+  if (yv > HIGH_THRESHOLD && can_move_right){
     //right
-    state.dir = 1;
+    dir = 1;
+  } else if (yv < LOW_THRESHOLD && can_move_left){
+    //left
+    dir = -1;
   } else {
     //neutral
-    state.dir = 0;
+    dir = 0;
   }
 
-  state.down = (xv < LOW_THRESHOLD);
-  state.button = (digitalRead(BUTTON_PIN) == 0);
-
-  //Serial.println(xv);
-  //Serial.println(yv);
-  return state;
+  return dir;
 }
 
 void reset_block(){
@@ -68,33 +65,58 @@ void place_block(){
   reset_block();
 }
 
+void rotate_block(){
+  unsigned char x, y;
+  for (int i = 0; i < BLOCK_SIZE; i++){
+    x = current_block[0].x + (current_block[i].y - current_block[0].y);
+    y = current_block[0].y + (current_block[i].x - current_block[0].x);
+    if (x<0 || x>=SCREEN_HEIGHT || y<0 || y>=SCREEN_WIDTH || grid[x][y]) return;
+    new_block[i].x = x;
+    new_block[i].y = y;
+  }
+  for (int i = 0; i < BLOCK_SIZE; i++){
+    current_block[i] = new_block[i];
+  }
+}
+
 void move_block(){
-  struct joystick_state state = check_state();
-
-  if (state.down == true){
-    speed = SPEED/4;
-  } else {
-    speed = SPEED;
-  }
-
-  if (state.button){
-    Serial.println("rotate");
-  }
+  short int state = check_state();
 
   for (int i = 0; i < BLOCK_SIZE; i++){
     current_block[i].y++;
-    current_block[i].x += state.dir;
-
-    if (current_block[i].y == SCREEN_WIDTH || grid[current_block[i].x][current_block[i].y+1]) {
-      place_block();
-      return;
-    }
+    current_block[i].x += state;
   }
 }
 
 void draw_block(){
   for (int i = 0; i < BLOCK_SIZE; i++){
     ds.setPoint(current_block[i].x, current_block[i].y, 1);
+  }
+}
+
+void check_block(){
+  // confirm if the block's next move is valid
+  for (int i = 0; i < BLOCK_SIZE; i++){
+    // is the block touching the floor or another block?
+    if (current_block[i].y+1 == SCREEN_WIDTH || grid[current_block[i].x][current_block[i].y+1]){
+      place_block();
+      break;
+    }
+  }
+  for (int i = 0; i < BLOCK_SIZE; i++){
+    // would the block move off of the screen?
+    if (current_block[i].x+1 == SCREEN_HEIGHT) {
+      can_move_right = false;
+      break;
+    } else {
+      can_move_right = true;
+    }
+    if (current_block[i].x == 0) {
+      can_move_left = false;
+      break;
+    } else {
+      can_move_left = true;
+    }
   }
 }
 
@@ -113,7 +135,31 @@ void reset_tetris(){
 void tetris_loop(){
   draw_grid();
   draw_block();
+  check_block();
+  
+  // block falls faster if the joystick is down
+  if (analogRead(VRX_PIN) < LOW_THRESHOLD){
+    tick = pause/4;
+  } else {
+    tick = pause;
+  }
+
+  // check every tick for a button press
+  while (tick>0){
+    if (digitalRead(BUTTON_PIN) == 0){
+      rotate_block();
+      while (digitalRead(BUTTON_PIN) == 0){
+        delay(1);
+        tick--;
+      }
+    }
+    delay(1);
+    tick--;
+  }
+  
+  // gradually decrease delay over time
+  pause -= DELAY_DECREASE;
+
   move_block();
-  delay(speed);
   ds.clear();
 }
