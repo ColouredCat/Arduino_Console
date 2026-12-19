@@ -1,8 +1,8 @@
 
 #include "console.h"
 
-int game = false;
-int playing = true;
+bool game = false;
+bool playing = true;
 
 void update_state(){
   //read analouge volatage from joystick
@@ -33,7 +33,8 @@ void setup(){
 }
 
 void loop(){
-  while (digitalRead(BUTTON_PIN) != 0) {
+  game = true;
+  /*while (digitalRead(BUTTON_PIN) != 0) {
     update_state();
     if (text_ds.displayAnimate()) {
       if (!game){
@@ -42,7 +43,7 @@ void loop(){
         text_ds.displayText("TETRIS", PA_CENTER, 100, 2500, PA_SCROLL_DOWN, PA_SCROLL_DOWN);
       }
     }
-  }
+  }*/
   if (game){
     reset_tetris();
   } else {
