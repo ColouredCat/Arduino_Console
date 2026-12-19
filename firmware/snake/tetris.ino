@@ -27,6 +27,8 @@ const struct tile blocks[BLOCK_NUM][BLOCK_SIZE] = {
 struct tile current_block[BLOCK_SIZE];
 short unsigned int speed = SPEED;
 
+bool grid[SCREEN_HEIGHT][SCREEN_WIDTH];
+
 struct joystick_state check_state(){
   struct joystick_state state;
   //read analouge volatage from joystick
@@ -47,8 +49,8 @@ struct joystick_state check_state(){
   state.down = (xv < LOW_THRESHOLD);
   state.button = (digitalRead(BUTTON_PIN) == 0);
 
-  Serial.println(xv);
-  Serial.println(yv);
+  //Serial.println(xv);
+  //Serial.println(yv);
   return state;
 }
 
@@ -59,7 +61,14 @@ void reset_block(){
   }
 }
 
-void update_block(){
+void place_block(){
+  for (int i = 0; i < BLOCK_SIZE; i++){
+    grid[current_block[i].x][current_block[i].y] = 1;
+  }
+  reset_block();
+}
+
+void move_block(){
   struct joystick_state state = check_state();
 
   if (state.down == true){
@@ -68,10 +77,32 @@ void update_block(){
     speed = SPEED;
   }
 
+  if (state.button){
+    Serial.println("rotate");
+  }
+
   for (int i = 0; i < BLOCK_SIZE; i++){
     current_block[i].y++;
     current_block[i].x += state.dir;
-    ds.setPoint(current_block[i].x, SCREEN_WIDTH - current_block[i].y, true);
+
+    if (current_block[i].y == SCREEN_WIDTH || grid[current_block[i].x][current_block[i].y+1]) {
+      place_block();
+      return;
+    }
+  }
+}
+
+void draw_block(){
+  for (int i = 0; i < BLOCK_SIZE; i++){
+    ds.setPoint(current_block[i].x, current_block[i].y, 1);
+  }
+}
+
+void draw_grid(){
+  for (int x = 0; x < SCREEN_HEIGHT; x++){
+    for (int y = 0; y < SCREEN_WIDTH; y++){
+      if (grid[x][y]) ds.setPoint(x, y, 1);
+    }
   }
 }
 
@@ -80,7 +111,9 @@ void reset_tetris(){
 }
 
 void tetris_loop(){
-  ds.clear();
-  update_block();
+  draw_grid();
+  draw_block();
+  move_block();
   delay(speed);
+  ds.clear();
 }
