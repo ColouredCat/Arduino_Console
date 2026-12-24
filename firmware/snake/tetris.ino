@@ -4,7 +4,7 @@
 #define BLOCK_SIZE 4
 #define BLOCK_NUM 7
 #define DELAY 500
-#define DELAY_DECREASE 0.5f
+#define DELAY_DECREASE 0.75f
 #define MIN_DELAY 250
 
 struct tile{
@@ -30,7 +30,7 @@ bool can_move_right = true;
 
 bool grid[SCREEN_HEIGHT][SCREEN_WIDTH];
 short int tick;
-short unsigned int score = 0;
+short unsigned int score;
 
 short int check_state(){
   // get the current horizontal joystick position
@@ -66,6 +66,7 @@ void place_block(){
 }
 
 void rotate_block(){
+  draw_block(false); // remove previous block
   unsigned char x, y;
   for (int i = 0; i < BLOCK_SIZE; i++){
     x = current_block[0].x + (current_block[i].y - current_block[0].y);
@@ -88,20 +89,22 @@ void move_block(){
   }
 }
 
-void draw_block(){
+void draw_block(bool state){
   for (int i = 0; i < BLOCK_SIZE; i++){
-    ds.setPoint(current_block[i].x, current_block[i].y, 1);
+    ds.setPoint(current_block[i].x, current_block[i].y, state);
   }
 }
 
-void check_block(){
+bool check_block(){
+  bool block_placed = false;
   // confirm if the block's next move is valid
   for (int i = 0; i < BLOCK_SIZE; i++){
     // is the block touching the floor or another block?
     if (current_block[i].y+1 == SCREEN_WIDTH || grid[current_block[i].x][current_block[i].y+1]){
       place_block();
+      block_placed = true;
       break;
-    }
+    } // TODO : Check collisions to the side
   }
   for (int i = 0; i < BLOCK_SIZE; i++){
     // would the block move off of the screen?
@@ -118,6 +121,7 @@ void check_block(){
       can_move_left = true;
     }
   }
+  return block_placed;
 }
 
 void draw_grid(){
@@ -128,14 +132,44 @@ void draw_grid(){
   }
 }
 
+void remove_line(unsigned char height){
+  score++;
+  // remove the line
+  for (int x = 0; x < SCREEN_HEIGHT; x++){
+    grid[x][height] = 0;
+  }
+  // move down all cells above the removed line
+  for (int y = height-1; y > 0; y--){
+    for (int x = 0; x < SCREEN_HEIGHT; x++){
+      if (grid[x][y]) {
+        grid[x][y] = 0;
+        grid[x][y+1] = 1;
+      }
+    }
+  }
+}
+
+void check_lines(){
+  short unsigned int count;
+  for (int y = 0; y < SCREEN_WIDTH; y++){
+    count = 0;
+    for (int x = 0; x < SCREEN_HEIGHT; x++){
+      if (grid[x][y]) count++;
+    }
+    if (count == 8) {
+      remove_line(y);
+    }
+  }
+}
+
 void reset_tetris(){
+  score = 0;
   reset_block();
 }
 
 void tetris_loop(){
-  draw_grid();
-  draw_block();
-  check_block();
+  draw_block(true);
+  bool block_placed = check_block();
   
   // block falls faster if the joystick is down
   if (analogRead(VRX_PIN) < LOW_THRESHOLD){
@@ -158,8 +192,13 @@ void tetris_loop(){
   }
   
   // gradually decrease delay over time
-  pause -= DELAY_DECREASE;
+  if (pause > MIN_DELAY) pause -= DELAY_DECREASE;
 
+  draw_block(false); // remove just the block
   move_block();
-  ds.clear();
+  check_lines();
+  if (block_placed){ //refresh the display on placing a block
+    ds.clear();
+    draw_grid();
+  }
 }
