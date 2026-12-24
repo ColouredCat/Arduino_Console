@@ -31,11 +31,6 @@ struct apple{
 
 struct apple ap;
 
-//animation speeds
-#define LOSE_SPEED 3500
-#define TITLE_SPEED 5000
-#define WIN_SPEED 4000
-
 void move_snake_bit(int i){
   //move the snake in the correct direction
   switch (sn[i].dir){
@@ -193,7 +188,7 @@ void reset_snake(){
   ap.showing = true;
 
   //show the title animation util the joystick is pressed
-  text_ds.setInvert(true);
+  /*text_ds.setInvert(true);
 
   while (true){
     if (text_ds.displayAnimate()){
@@ -202,7 +197,7 @@ void reset_snake(){
     if (digitalRead(BUTTON_PIN) == 0){
       break;
     }
-  }
+  }*/
 }
 
 void lose(){
@@ -229,7 +224,7 @@ void lose(){
     }
     delay(1);
   }
-  reset_snake();
+  playing = false;
 }
 
 void win(){
@@ -243,7 +238,7 @@ void win(){
     }
     delay(1);
   }
-  reset_snake();
+  playing = false;
 }
 
 void snake_loop() {

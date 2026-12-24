@@ -32,7 +32,7 @@ bool grid[SCREEN_HEIGHT][SCREEN_WIDTH];
 short int tick;
 short unsigned int score;
 
-short int check_state(){
+int get_joystick_status(){
   // get the current horizontal joystick position
   short int dir;
   int yv = analogRead(VRY_PIN);
@@ -66,7 +66,7 @@ void place_block(){
 }
 
 void rotate_block(){
-  draw_block(false); // remove previous block
+  draw_block(false);
   unsigned char x, y;
   for (int i = 0; i < BLOCK_SIZE; i++){
     x = current_block[0].x + (current_block[i].y - current_block[0].y);
@@ -81,7 +81,7 @@ void rotate_block(){
 }
 
 void move_block(){
-  short int state = check_state();
+  short int state = get_joystick_status();
 
   for (int i = 0; i < BLOCK_SIZE; i++){
     current_block[i].y++;
@@ -97,6 +97,11 @@ void draw_block(bool state){
 
 bool check_block(){
   bool block_placed = false;
+  unsigned char next_x;
+  int status;
+  can_move_left = true;
+  can_move_right = true;
+
   // confirm if the block's next move is valid
   for (int i = 0; i < BLOCK_SIZE; i++){
     // is the block touching the floor or another block?
@@ -104,23 +109,29 @@ bool check_block(){
       place_block();
       block_placed = true;
       break;
-    } // TODO : Check collisions to the side
+    } 
   }
+
   for (int i = 0; i < BLOCK_SIZE; i++){
+    status = get_joystick_status();
+    next_x = current_block[i].x+status;
+
     // would the block move off of the screen?
-    if (current_block[i].x+1 == SCREEN_HEIGHT) {
+    if (current_block[i].x == SCREEN_HEIGHT-1) {
       can_move_right = false;
       break;
-    } else {
-      can_move_right = true;
-    }
-    if (current_block[i].x == 0) {
+    } else if (current_block[i].x == 0) {
       can_move_left = false;
       break;
-    } else {
-      can_move_left = true;
+    } else if (grid[next_x][current_block[i].y] && status == 1){
+      can_move_right = false;
+      break;
+    } else if (grid[next_x][current_block[i].y] && status == -1){
+      can_move_left = false;
+      break;
     }
   }
+
   return block_placed;
 }
 
@@ -149,12 +160,34 @@ void remove_line(unsigned char height){
   }
 }
 
+void game_over(){
+  char score_str[6];
+  sprintf(score_str, "PTS:%i", score);
+
+  for (int i = 0; i < LOSE_SPEED; i++){
+    if (text_ds.displayAnimate()){
+      text_ds.displayText("LOSE", PA_CENTER, 100, LOSE_SPEED, PA_SCROLL_UP, PA_SCROLL_UP);
+    }
+    delay(1);
+  }
+  for (int i = 0; i < LOSE_SPEED; i++){
+    if (text_ds.displayAnimate()){
+      text_ds.displayText(score_str, PA_CENTER, 100, LOSE_SPEED, PA_SCROLL_UP, PA_SCROLL_UP);
+    }
+    delay(1);
+  }
+}
+
 void check_lines(){
   short unsigned int count;
   for (int y = 0; y < SCREEN_WIDTH; y++){
     count = 0;
     for (int x = 0; x < SCREEN_HEIGHT; x++){
       if (grid[x][y]) count++;
+      if (grid[x][y] && y < 3){
+        playing = false;
+        game_over();
+      } 
     }
     if (count == 8) {
       remove_line(y);
@@ -163,14 +196,12 @@ void check_lines(){
 }
 
 void reset_tetris(){
+  text_ds.displayClear();
   score = 0;
   reset_block();
 }
 
 void tetris_loop(){
-  draw_block(true);
-  bool block_placed = check_block();
-  
   // block falls faster if the joystick is down
   if (analogRead(VRX_PIN) < LOW_THRESHOLD){
     tick = pause/4;
@@ -194,11 +225,13 @@ void tetris_loop(){
   // gradually decrease delay over time
   if (pause > MIN_DELAY) pause -= DELAY_DECREASE;
 
-  draw_block(false); // remove just the block
+  bool block_placed = check_block();
+  draw_block(false); // remove the block
   move_block();
   check_lines();
   if (block_placed){ //refresh the display on placing a block
     ds.clear();
     draw_grid();
   }
+  draw_block(true);
 }

@@ -25,5 +25,13 @@ MD_Parola text_ds = MD_Parola(HARDWARE_TYPE, CS_PIN, MAX_DEVICES);
 #define HIGH_THRESHOLD 400
 #define LOW_THRESHOLD 100
 
+//animation speeds
+#define LOSE_SPEED 3500
+#define TITLE_SPEED 2800
+#define WIN_SPEED 4000
+
 //speaker on pin 9
 #define SPEAKER_PIN 9
+
+bool game = false;
+bool playing = true;
