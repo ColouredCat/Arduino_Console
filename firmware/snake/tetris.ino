@@ -185,6 +185,7 @@ void check_lines(){
     for (int x = 0; x < SCREEN_HEIGHT; x++){
       if (grid[x][y]) count++;
       if (grid[x][y] && y < 3){
+        ds.clear();
         playing = false;
         game_over();
       } 
