@@ -1,4 +1,4 @@
-27300159191678269
+27301957560370403
 ARDUINO_PRO_MINI
 MODULE_ARDUINO_PRO_MINI
 
@@ -107913,6 +107913,13 @@ Varistor VF
 2
 analogue_joystick
 Analogue Joystick
+
+
+0
+5
+5
+max7219
+Max7219 Display
 
 
 0
