@@ -1,0 +1,143 @@
+(footprint "Analogue Joystick"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "JS"
+		(at 0 4 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "dabe5965-d799-4925-832e-f830d81d15d5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Value" "Analogue Joystick"
+		(at 0.4 20.2 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "66128baf-7a08-4091-ac7c-c7d971322b3c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "3a103ce3-ffa3-4d55-a9ee-b66ef7759a6e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "52d40262-797d-4a6c-9c1f-7b5b9bb15d79")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_rect
+		(start -3 1)
+		(end 4 27)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "07071056-8377-46af-9ae6-09fca8a163dd")
+	)
+	(fp_rect
+		(start -3.25 0.75)
+		(end 4.25 27.25)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "97cfa853-1197-4534-be77-b87c7ecd412b")
+	)
+	(fp_rect
+		(start -2.9 1.1)
+		(end 3.9 26.9)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "1a2fda12-f943-4c38-bf2d-59468fdd985a")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0.4 22 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "8c200bdf-8cf8-49d5-8275-e7f8e783b289")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "0" thru_hole circle
+		(at 0.5 7.9)
+		(size 1.6 1.6)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "a8fd72b5-36db-4ffd-8263-b47b618752e0")
+	)
+	(pad "1" thru_hole circle
+		(at 0.5 10.44)
+		(size 1.6 1.6)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "3603cd04-0a17-415a-9f13-54f9c3017f9d")
+	)
+	(pad "2" thru_hole circle
+		(at 0.5 12.98)
+		(size 1.6 1.6)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "7d256107-c017-46f9-b255-7ec2341479ab")
+	)
+	(pad "3" thru_hole circle
+		(at 0.5 15.52)
+		(size 1.6 1.6)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "e639d862-61f4-4e7f-91f4-6aaf0e30c4a6")
+	)
+	(pad "4" thru_hole circle
+		(at 0.5 18.06)
+		(size 1.6 1.6)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "3f406a83-81d1-4919-8d52-36cc065566fe")
+	)
+	(embedded_fonts no)
+)
