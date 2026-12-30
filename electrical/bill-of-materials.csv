@@ -1,0 +1,7 @@
+"Reference","Qty","Value","DNP","Exclude from BOM","Exclude from Board","Footprint","Datasheet"
+"BT1","1","3.3V","","","","2xAAA_battery_pack:2xAAA Battery Pack","~"
+"JS1","1","~","","","","analogue_joystick:Analogue Joystick",""
+"LS1","1","Speaker","","","","visaton_speaker:Visaton SC 4.7 ND Speaker","~"
+"MX1","1","~","","","","max7219:Max7219 Display",""
+"SW1","1","SW_SPDT","","","","switch:SPDT switch","~"
+"U1","1","ARDUINO_PRO_MINI","","","","ARDUINO_PRO_MINI:MODULE_ARDUINO_PRO_MINI","https://s3.amazonaws.com/snapeda/datasheet/Arduino_Pro_Mini_Arduino.pdf"
