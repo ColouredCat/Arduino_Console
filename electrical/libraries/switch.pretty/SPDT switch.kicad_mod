@@ -1,4 +1,4 @@
-(footprint "3-way Switch"
+(footprint "SPDT switch"
 	(version 20241229)
 	(generator "pcbnew")
 	(generator_version "9.0")
@@ -15,7 +15,7 @@
 			)
 		)
 	)
-	(property "Value" "3-way Switch"
+	(property "Value" "SPDT swtich"
 		(at 0 8 0)
 		(unlocked yes)
 		(layer "F.Fab")
@@ -99,7 +99,7 @@
 			)
 		)
 	)
-	(pad "0" thru_hole roundrect
+	(pad "1" thru_hole roundrect
 		(at 0 2)
 		(size 3 1.5)
 		(drill oval 2 0.8)
@@ -108,7 +108,7 @@
 		(roundrect_rratio 0.15)
 		(uuid "ee8fc478-00b5-4a09-8f60-1e353970eb34")
 	)
-	(pad "1" thru_hole roundrect
+	(pad "2" thru_hole roundrect
 		(at 0 6.5)
 		(size 3 1.5)
 		(drill oval 2 0.8)
@@ -117,16 +117,7 @@
 		(roundrect_rratio 0.15)
 		(uuid "224431a9-4076-457e-9f39-3c759ae16b17")
 	)
-	(pad "1" thru_hole roundrect
-		(at 0 6.5)
-		(size 3 1.5)
-		(drill oval 2 0.8)
-		(layers "*.Cu" "*.Mask")
-		(remove_unused_layers no)
-		(roundrect_rratio 0.15)
-		(uuid "d623d4bc-b3f2-4ce0-9c01-90d5976878a8")
-	)
-	(pad "2" thru_hole roundrect
+	(pad "3" thru_hole roundrect
 		(at 0 11)
 		(size 3 1.5)
 		(drill oval 2 0.8)

@@ -1120,12 +1120,188 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Switch:SW_SPDT"
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "SW"
+				(at 0 5.08 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "SW_SPDT"
+				(at 0 -5.08 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 -7.62 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Switch, single pole double throw"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "switch single-pole double-throw spdt ON-ON"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "SW_SPDT_0_1"
+				(circle
+					(center -2.032 0)
+					(radius 0.4572)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.651 0.254) (xy 1.651 2.286)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.032 2.54)
+					(radius 0.4572)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 2.032 -2.54)
+					(radius 0.4572)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "SW_SPDT_1_1"
+				(rectangle
+					(start -3.175 3.81)
+					(end 3.175 -3.81)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 2.54 180)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 -2.54 180)
+					(length 2.54)
+					(name "C"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "analogue_joystick:analogue_joystick"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(property "Reference" "JS"
-				(at 0 -2.286 0)
+				(at 0 -0.508 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -1140,8 +1316,8 @@
 					)
 				)
 			)
-			(property "Footprint" ""
-				(at 0 0 0)
+			(property "Footprint" "analogue_joystick:Analogue Joystick"
+				(at 0 -2.286 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -1199,7 +1375,7 @@
 					)
 				)
 				(pin power_in line
-					(at 0 -5.08 180)
+					(at -2.54 -5.08 0)
 					(length 2.54)
 					(name "GND"
 						(effects
@@ -1217,7 +1393,7 @@
 					)
 				)
 				(pin power_in line
-					(at 0 -7.62 180)
+					(at -2.54 -7.62 0)
 					(length 2.54)
 					(name "+5V"
 						(effects
@@ -1235,7 +1411,7 @@
 					)
 				)
 				(pin output line
-					(at 0 -10.16 180)
+					(at -2.54 -10.16 0)
 					(length 2.54)
 					(name "VRX"
 						(effects
@@ -1253,7 +1429,7 @@
 					)
 				)
 				(pin output line
-					(at 0 -12.7 180)
+					(at -2.54 -12.7 0)
 					(length 2.54)
 					(name "VRY"
 						(effects
@@ -1271,7 +1447,7 @@
 					)
 				)
 				(pin output line
-					(at 0 -15.24 180)
+					(at -2.54 -15.24 0)
 					(length 2.54)
 					(name "SW"
 						(effects
@@ -1296,7 +1472,7 @@
 			(in_bom yes)
 			(on_board yes)
 			(property "Reference" "MX"
-				(at -3.302 0 0)
+				(at -0.508 2.794 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -1311,8 +1487,8 @@
 					)
 				)
 			)
-			(property "Footprint" ""
-				(at 0 0 0)
+			(property "Footprint" "max7219:Max7219 Display"
+				(at -0.254 1.27 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -1394,7 +1570,7 @@
 					)
 				)
 				(pin power_in line
-					(at 0 -2.54 180)
+					(at -2.54 -2.54 0)
 					(length 2.54)
 					(name "VCC"
 						(effects
@@ -1412,7 +1588,7 @@
 					)
 				)
 				(pin power_in line
-					(at 0 -5.08 180)
+					(at -2.54 -5.08 0)
 					(length 2.54)
 					(name "GND"
 						(effects
@@ -1429,8 +1605,8 @@
 						)
 					)
 				)
-				(pin bidirectional line
-					(at 0 -7.62 180)
+				(pin input line
+					(at -2.54 -7.62 0)
 					(length 2.54)
 					(name "DIN"
 						(effects
@@ -1447,8 +1623,8 @@
 						)
 					)
 				)
-				(pin power_in line
-					(at 0 -10.16 180)
+				(pin input line
+					(at -2.54 -10.16 0)
 					(length 2.54)
 					(name "CS"
 						(effects
@@ -1465,8 +1641,8 @@
 						)
 					)
 				)
-				(pin power_in line
-					(at 0 -12.7 180)
+				(pin input line
+					(at -2.54 -12.7 0)
 					(length 2.54)
 					(name "CLK"
 						(effects
@@ -1732,6 +1908,12 @@
 		(uuid "22c0ff89-6ff3-4fb3-ab6b-fcb9ecdf7e2a")
 	)
 	(junction
+		(at 138.43 125.73)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "4ce8bdb4-9baa-4929-8f06-ffb29de3423a")
+	)
+	(junction
 		(at 199.39 104.14)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1749,11 +1931,105 @@
 		(color 0 0 0 0)
 		(uuid "b360537b-dbb8-41ee-89fc-1ee49dc5e469")
 	)
-	(junction
-		(at 138.43 125.73)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "ec69a569-6a0e-445a-a198-b4cc319d8192")
+	(no_connect
+		(at 153.67 97.79)
+		(uuid "0c4f8c8e-517f-4f00-8a77-07b0173e4712")
+	)
+	(no_connect
+		(at 123.19 118.11)
+		(uuid "0dcf488f-bdba-44bc-b23c-d931cffc3090")
+	)
+	(no_connect
+		(at 153.67 82.55)
+		(uuid "0fbe9016-ec28-4722-a48f-d5ec01009520")
+	)
+	(no_connect
+		(at 153.67 120.65)
+		(uuid "19d0ffb8-b225-4367-a15a-ac3376ab17cd")
+	)
+	(no_connect
+		(at 153.67 72.39)
+		(uuid "1ca2b862-a73b-4880-9843-fbf41df707fd")
+	)
+	(no_connect
+		(at 153.67 85.09)
+		(uuid "2bd82d45-fb51-41a6-bdb1-540d0871d0f1")
+	)
+	(no_connect
+		(at 153.67 80.01)
+		(uuid "355a082c-81b4-4448-867b-da80db247353")
+	)
+	(no_connect
+		(at 153.67 90.17)
+		(uuid "3edc466d-a4fa-4cae-980d-485982daa12f")
+	)
+	(no_connect
+		(at 189.23 100.33)
+		(uuid "4ef5d76a-54e6-434e-85c3-2357d15cfba0")
+	)
+	(no_connect
+		(at 153.67 100.33)
+		(uuid "5263353d-04c0-45f6-8bcd-852acbfce69d")
+	)
+	(no_connect
+		(at 153.67 123.19)
+		(uuid "5e1f3e9c-845c-4807-a584-d97312f1b836")
+	)
+	(no_connect
+		(at 153.67 102.87)
+		(uuid "739285d8-abd8-40be-8f82-b07b945cc6b0")
+	)
+	(no_connect
+		(at 153.67 105.41)
+		(uuid "8b9949eb-0a28-48b0-b78c-1aa4a47f9e7d")
+	)
+	(no_connect
+		(at 153.67 87.63)
+		(uuid "8bb87e7f-df78-4cdf-9cb7-83a0da421114")
+	)
+	(no_connect
+		(at 189.23 85.09)
+		(uuid "8db8dca7-130f-44d9-b9f9-627dfbb115d6")
+	)
+	(no_connect
+		(at 153.67 69.85)
+		(uuid "8df5f121-426a-4c16-9be4-3e4c92f69737")
+	)
+	(no_connect
+		(at 153.67 113.03)
+		(uuid "9534b5c3-4841-4e8e-a75a-68e468ec3ba7")
+	)
+	(no_connect
+		(at 189.23 107.95)
+		(uuid "98988662-8abf-4070-b6c2-13710fe681e2")
+	)
+	(no_connect
+		(at 189.23 113.03)
+		(uuid "9ae7b891-928c-4dd4-97b9-42729fab0359")
+	)
+	(no_connect
+		(at 189.23 90.17)
+		(uuid "9d988b6c-8a64-452f-b639-48a37bb340e3")
+	)
+	(no_connect
+		(at 189.23 115.57)
+		(uuid "ac503f3d-45a2-48a0-88ef-7972070b1600")
+	)
+	(no_connect
+		(at 153.67 110.49)
+		(uuid "d76b197d-c4a3-4c96-b066-560c88b58a2d")
+	)
+	(no_connect
+		(at 153.67 92.71)
+		(uuid "ec05167b-8030-46ed-b539-dfbd2f038635")
+	)
+	(no_connect
+		(at 189.23 105.41)
+		(uuid "f318775b-5389-45f3-897c-cb051a3173b4")
+	)
+	(no_connect
+		(at 153.67 115.57)
+		(uuid "f946fd6c-d185-432d-a5ae-4e352c9591f1")
 	)
 	(wire
 		(pts
@@ -1764,6 +2040,16 @@
 			(type default)
 		)
 		(uuid "09553b12-73fc-448d-9f74-83331a218dc8")
+	)
+	(wire
+		(pts
+			(xy 138.43 125.73) (xy 128.27 125.73)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0d39f0e1-6717-4d18-bf68-3d7c25169277")
 	)
 	(wire
 		(pts
@@ -1837,16 +2123,6 @@
 	)
 	(wire
 		(pts
-			(xy 125.73 101.6) (xy 125.73 125.73)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2fff6ade-986d-40f2-82a7-4278e52aba1c")
-	)
-	(wire
-		(pts
 			(xy 200.66 88.9) (xy 200.66 82.55)
 		)
 		(stroke
@@ -1897,6 +2173,16 @@
 	)
 	(wire
 		(pts
+			(xy 125.73 101.6) (xy 125.73 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "47f1232d-4023-4bed-9efd-b2f60d71c668")
+	)
+	(wire
+		(pts
 			(xy 190.5 97.79) (xy 189.23 97.79)
 		)
 		(stroke
@@ -1914,6 +2200,16 @@
 			(type default)
 		)
 		(uuid "4f5d8dc7-cd05-412c-9f51-6c3142dce34f")
+	)
+	(wire
+		(pts
+			(xy 128.27 125.73) (xy 128.27 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4ffd7033-2840-405b-b676-7905fa155aba")
 	)
 	(wire
 		(pts
@@ -2195,36 +2491,6 @@
 		)
 		(uuid "fcd23794-c4ac-460b-8fb2-e460bc8ad931")
 	)
-	(wire
-		(pts
-			(xy 125.73 125.73) (xy 138.43 125.73)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fdf024d6-0ee4-4fac-909c-de82e06b2245")
-	)
-	(label "Power"
-		(at 129.54 125.73 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "36a11af7-7364-4802-b7d0-872b98d4e694")
-	)
-	(label "Ground"
-		(at 129.54 74.93 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "81ab662f-bf3a-47c5-87b0-f3d1c3031fa3")
-	)
 	(symbol
 		(lib_id "power:+3.3V")
 		(at 138.43 125.73 180)
@@ -2292,33 +2558,35 @@
 		)
 	)
 	(symbol
-		(lib_id "max7219_display:max7219")
-		(at 218.44 81.28 0)
+		(lib_id "analogue_joystick:analogue_joystick")
+		(at 213.36 96.52 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "833a92f9-eed1-4182-902c-5a67e6a481e9")
-		(property "Reference" "MX1"
-			(at 227.33 76.2 0)
+		(uuid "8b985a24-8538-4022-b4b2-484b312152ef")
+		(property "Reference" "JS1"
+			(at 233.68 105.4099 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "~"
-			(at 227.33 78.74 0)
+			(at 233.68 107.9499 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Footprint" ""
-			(at 218.44 81.28 0)
+		(property "Footprint" "analogue_joystick:Analogue Joystick"
+			(at 213.36 98.806 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2327,7 +2595,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 218.44 81.28 0)
+			(at 213.36 96.52 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2336,7 +2604,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 218.44 81.28 0)
+			(at 213.36 96.52 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2344,25 +2612,98 @@
 				(hide yes)
 			)
 		)
-		(pin "2"
-			(uuid "a2190784-c2fa-42c7-890f-d01c639dea76")
-		)
-		(pin "4"
-			(uuid "2b9b37fc-135b-404b-a24b-ebc5e765cf13")
-		)
-		(pin "0"
-			(uuid "a1abd712-fe60-4527-b386-6c9bc5bf7d03")
+		(pin "1"
+			(uuid "e8ad830d-2129-4619-952b-9e49fd3be86e")
 		)
 		(pin "3"
-			(uuid "c7ec3029-7b44-4bcc-89f2-ee701fc0a905")
+			(uuid "e3b8f2cc-f11f-41e1-aaba-ab8ca08af0b0")
 		)
-		(pin "1"
-			(uuid "0e314d29-3036-4f3c-87c4-d4d26b37173d")
+		(pin "4"
+			(uuid "00a6c8bc-10dc-4015-aeb2-bbddb8f4c7c0")
+		)
+		(pin "2"
+			(uuid "408cc8cc-65ee-4111-adcc-b4e95f559ee3")
+		)
+		(pin "0"
+			(uuid "46e222cb-6306-4159-831e-b103d9d456e5")
 		)
 		(instances
 			(project ""
 				(path "/17d4ffc6-de79-40d9-9282-c00e7790ef05"
-					(reference "MX1")
+					(reference "JS1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Switch:SW_SPDT")
+		(at 125.73 113.03 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "97fbd2d0-cd9e-40cb-b06c-52a01d3a56fb")
+		(property "Reference" "SW1"
+			(at 130.81 111.7599 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SW_SPDT"
+			(at 130.81 114.2999 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "switch:SPDT switch"
+			(at 125.73 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 118.11 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Switch, single pole double throw"
+			(at 125.73 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "496b0339-9e06-4a20-bbcb-8d64e270c440")
+		)
+		(pin "2"
+			(uuid "af078295-0dc1-46e4-b60d-7b754dbe654c")
+		)
+		(pin "3"
+			(uuid "0586bfe1-038b-4d62-8cb4-3b885af11b2c")
+		)
+		(instances
+			(project ""
+				(path "/17d4ffc6-de79-40d9-9282-c00e7790ef05"
+					(reference "SW1")
 					(unit 1)
 				)
 			)
@@ -2595,83 +2936,6 @@
 		)
 	)
 	(symbol
-		(lib_id "analogue_joystick:analogue_joystick")
-		(at 210.82 96.52 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "bd01dbe4-bcd5-4587-bf41-6c0806e42e71")
-		(property "Reference" "JS1"
-			(at 219.075 95.25 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "~"
-			(at 219.075 97.79 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 210.82 96.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 210.82 96.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 210.82 96.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "3a6aa060-27eb-4d57-aec1-2a070e5b8aa2")
-		)
-		(pin "4"
-			(uuid "c44c9e4b-52ba-4188-9aae-e423fab9ac38")
-		)
-		(pin "0"
-			(uuid "6fa34585-eb28-4d8e-80a7-cdc3961f8843")
-		)
-		(pin "2"
-			(uuid "9af810f6-bf16-488a-83aa-0445e291980d")
-		)
-		(pin "3"
-			(uuid "448f8305-7d9c-4b0a-bf42-85af44a8399f")
-		)
-		(instances
-			(project ""
-				(path "/17d4ffc6-de79-40d9-9282-c00e7790ef05"
-					(reference "JS1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 138.43 74.93 180)
 		(unit 1)
@@ -2738,6 +3002,85 @@
 		)
 	)
 	(symbol
+		(lib_id "max7219_display:max7219")
+		(at 220.98 81.28 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "d3444a1b-a27f-4258-9e8e-2adc9f7dd087")
+		(property "Reference" "MX1"
+			(at 242.57 87.6299 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "~"
+			(at 242.57 90.1699 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "max7219:Max7219 Display"
+			(at 220.726 80.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 220.98 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 220.98 81.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "52c5203d-35eb-4280-a8ba-2d3639d84ef8")
+		)
+		(pin "3"
+			(uuid "e095eb8f-81f7-4283-b7fa-51c2686270d5")
+		)
+		(pin "1"
+			(uuid "159f436d-71e0-484e-9e03-7643a1e700fb")
+		)
+		(pin "0"
+			(uuid "cc72d446-864f-432a-85fd-276486425100")
+		)
+		(pin "4"
+			(uuid "6f7031de-64dc-4cc5-bf8d-777239e872db")
+		)
+		(instances
+			(project ""
+				(path "/17d4ffc6-de79-40d9-9282-c00e7790ef05"
+					(reference "MX1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:Battery")
 		(at 125.73 96.52 180)
 		(unit 1)
@@ -2756,7 +3099,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "Battery"
+		(property "Value" "3.3V"
 			(at 129.54 98.3614 0)
 			(effects
 				(font
@@ -2765,7 +3108,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "2xAAA_battery_pack:2xAAA Battery Pack"
 			(at 125.73 98.044 90)
 			(effects
 				(font
@@ -2862,7 +3205,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "visaton_speaker:Visaton SC 4.7 ND Speaker"
 			(at 219.71 73.66 0)
 			(effects
 				(font
