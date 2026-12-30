@@ -1,4 +1,11 @@
-27301957560370403
+27307353814569080
+2xAAA_battery_pack
+2xAAA Battery Pack
+
+
+0
+2
+2
 ARDUINO_PRO_MINI
 MODULE_ARDUINO_PRO_MINI
 
@@ -107920,6 +107927,20 @@ Analogue Joystick
 5
 max7219
 Max7219 Display
+
+
+0
+5
+5
+switch
+3-way Switch
+
+
+0
+4
+3
+visaton_speaker
+Visaton SC 4.7 ND Speaker
 
 
 0

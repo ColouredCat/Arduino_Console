@@ -87,6 +87,32 @@
 		(layer "F.Fab")
 		(uuid "ecc62f10-cc18-4fa7-aa8a-8930f44bacdb")
 	)
+	(fp_text user "CLK"
+		(at -3.2 19.25 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "345606bb-230f-49c4-882a-6421587bb253")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+			(justify left bottom)
+		)
+	)
+	(fp_text user "VCC"
+		(at -3.2 9.15 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "7aebcf98-d56f-4b54-9801-f0eba5690570")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+			(justify left bottom)
+		)
+	)
 	(fp_text user "${REFERENCE}"
 		(at 0 2.5 0)
 		(unlocked yes)

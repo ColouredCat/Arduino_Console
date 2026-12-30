@@ -22,7 +22,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "analogue_joystick:Analogue Joystick"
 			(at 0 0 0)
 			(effects
 				(font
@@ -55,14 +55,33 @@
 				(end 19.05 -16.51)
 				(stroke
 					(width 0)
-					(type default)
+					(type solid)
+				)
+				(fill
+					(type color)
+					(color 255 255 194 1)
+				)
+			)
+			(text_box "Analouge Joystick \nModule"
+				(at 6.35 -8.89 0)
+				(size 10.16 -5.08)
+				(margins 1.016 1.016 1.016 1.016)
+				(stroke
+					(width -0.0001)
+					(type solid)
 				)
 				(fill
 					(type none)
 				)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
 			)
 			(pin power_in line
-				(at 0 -5.08 180)
+				(at -2.54 -5.08 0)
 				(length 2.54)
 				(name "GND"
 					(effects
@@ -80,7 +99,7 @@
 				)
 			)
 			(pin power_in line
-				(at 0 -7.62 180)
+				(at -2.54 -7.62 0)
 				(length 2.54)
 				(name "+5V"
 					(effects
@@ -98,7 +117,7 @@
 				)
 			)
 			(pin output line
-				(at 0 -10.16 180)
+				(at -2.54 -10.16 0)
 				(length 2.54)
 				(name "VRX"
 					(effects
@@ -116,7 +135,7 @@
 				)
 			)
 			(pin output line
-				(at 0 -12.7 180)
+				(at -2.54 -12.7 0)
 				(length 2.54)
 				(name "VRY"
 					(effects
@@ -134,7 +153,7 @@
 				)
 			)
 			(pin output line
-				(at 0 -15.24 180)
+				(at -2.54 -15.24 0)
 				(length 2.54)
 				(name "SW"
 					(effects

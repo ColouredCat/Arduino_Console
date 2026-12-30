@@ -1,0 +1,146 @@
+(footprint "Visaton SC 4.7 ND Speaker"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "VS"
+		(at 0 1.1 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "8c24bf9c-2bc4-481f-9475-358876c57353")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+		)
+	)
+	(property "Value" "Visaton SC 4.7 ND Speaker"
+		(at 0.1 2.65 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "76f6d38c-d18e-4868-b56c-b4efdb6dfd69")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "cb2202c6-82f5-49de-8676-98ba931a47ea")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "c91dfee1-433b-4251-a7cd-831dd204c7d9")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_rect
+		(start -20.6 -0.1)
+		(end 20.6 65.1)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "b1c0d713-ab0b-4dbd-a015-345c5c88ddc9")
+	)
+	(fp_rect
+		(start -20.85 -0.35)
+		(end 20.85 65.35)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "c40b306e-8450-4bcf-948e-66a49889b4d2")
+	)
+	(fp_rect
+		(start -20.5 0)
+		(end 20.5 65)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "a051b41c-2e5a-43bb-853d-b384a232551d")
+	)
+	(fp_text user "+"
+		(at -20.35 2.85 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "1463f8fc-8b00-4098-808f-40243f4cc342")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify left bottom)
+		)
+	)
+	(fp_text user "-"
+		(at -17.8 2.9 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "ecfbf5c9-9baf-405e-90f3-ef37bfa0625d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.1)
+			)
+			(justify left bottom)
+		)
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0.05 4.1 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "97f1ab65-a3a8-4e62-8e2c-e1204717b1aa")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "0" thru_hole circle
+		(at -19.65 0.85)
+		(size 1.6 1.6)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "634e3d10-f805-40aa-8ba5-d784675da9f2")
+	)
+	(pad "1" thru_hole roundrect
+		(at -17.11 0.85)
+		(size 1.6 1.6)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(roundrect_rratio 0.15625)
+		(uuid "1655a0f9-7ca2-4ea2-b1ac-1005343c150a")
+	)
+	(embedded_fonts no)
+)

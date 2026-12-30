@@ -16,7 +16,7 @@
 		)
 	)
 	(property "Value" "Analogue Joystick"
-		(at 0.4 20.2 0)
+		(at 0.35 22.25 0)
 		(unlocked yes)
 		(layer "F.Fab")
 		(uuid "66128baf-7a08-4091-ac7c-c7d971322b3c")
@@ -87,8 +87,34 @@
 		(layer "F.Fab")
 		(uuid "1a2fda12-f943-4c38-bf2d-59468fdd985a")
 	)
+	(fp_text user "GND"
+		(at -2.85 9.29 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "643c4613-231f-4895-a4df-24e11dbf020d")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+			(justify left bottom)
+		)
+	)
+	(fp_text user "SW"
+		(at -2.35 19.49 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "ecce9ed7-04cb-4de4-addf-2673ddf68727")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.15)
+			)
+			(justify left bottom)
+		)
+	)
 	(fp_text user "${REFERENCE}"
-		(at 0.4 22 0)
+		(at 0.35 24.05 0)
 		(unlocked yes)
 		(layer "F.Fab")
 		(uuid "8c200bdf-8cf8-49d5-8275-e7f8e783b289")
@@ -100,7 +126,7 @@
 		)
 	)
 	(pad "0" thru_hole circle
-		(at 0.5 7.9)
+		(at 0.5 8.84)
 		(size 1.6 1.6)
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
@@ -108,7 +134,7 @@
 		(uuid "a8fd72b5-36db-4ffd-8263-b47b618752e0")
 	)
 	(pad "1" thru_hole circle
-		(at 0.5 10.44)
+		(at 0.5 11.38)
 		(size 1.6 1.6)
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
@@ -116,7 +142,7 @@
 		(uuid "3603cd04-0a17-415a-9f13-54f9c3017f9d")
 	)
 	(pad "2" thru_hole circle
-		(at 0.5 12.98)
+		(at 0.5 13.92)
 		(size 1.6 1.6)
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
@@ -124,7 +150,7 @@
 		(uuid "7d256107-c017-46f9-b255-7ec2341479ab")
 	)
 	(pad "3" thru_hole circle
-		(at 0.5 15.52)
+		(at 0.5 16.46)
 		(size 1.6 1.6)
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
@@ -132,7 +158,7 @@
 		(uuid "e639d862-61f4-4e7f-91f4-6aaf0e30c4a6")
 	)
 	(pad "4" thru_hole circle
-		(at 0.5 18.06)
+		(at 0.5 19)
 		(size 1.6 1.6)
 		(drill 1)
 		(layers "*.Cu" "*.Mask")
