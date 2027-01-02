@@ -125,7 +125,7 @@
 			)
 		)
 	)
-	(pad "0" thru_hole circle
+	(pad "1" thru_hole circle
 		(at -19.65 0.85)
 		(size 1.6 1.6)
 		(drill 1)
@@ -133,7 +133,7 @@
 		(remove_unused_layers no)
 		(uuid "634e3d10-f805-40aa-8ba5-d784675da9f2")
 	)
-	(pad "1" thru_hole roundrect
+	(pad "2" thru_hole roundrect
 		(at -17.11 0.85)
 		(size 1.6 1.6)
 		(drill 1)
